@@ -1,0 +1,98 @@
+cat > index.html <<'EOF'
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2D GAME</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080d18;color:white;
+ font-family:Arial,sans-serif;min-height:100vh;
+}
+header{padding:28px 20px 15px;text-align:center}
+.logo{font-size:34px;font-weight:900;letter-spacing:3px}
+.logo span{color:#42a5ff}
+.subtitle{color:#8492a8;font-size:13px;margin-top:8px}
+main{padding:15px;max-width:600px;margin:auto}
+.welcome{font-size:22px;font-weight:bold;margin:15px 0 5px}
+.desc{color:#8997aa;font-size:13px;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.game{
+ background:linear-gradient(145deg,#18253a,#101827);
+ border:1px solid #293b56;border-radius:18px;
+ padding:20px 12px;text-align:center;
+ min-height:155px;cursor:pointer;
+ transition:.2s;
+}
+.game:active{transform:scale(.96)}
+.icon{font-size:43px;margin-bottom:12px}
+.name{font-weight:bold;font-size:16px}
+.info{font-size:11px;color:#8997aa;margin-top:7px}
+.online{
+ margin-top:22px;padding:18px;border-radius:17px;
+ background:linear-gradient(110deg,#123b68,#19294b);
+ border:1px solid #315b8b;
+}
+.online h3{margin:0 0 8px}
+.online p{color:#b3c5dc;font-size:13px;margin:0}
+footer{text-align:center;color:#65748b;font-size:11px;padding:35px 10px}
+button{
+ border:0;background:#2589f5;color:white;
+ padding:13px 20px;border-radius:12px;
+ font-weight:bold;font-size:14px;margin-top:13px;
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">2D <span>GAME</span></div>
+ <div class="subtitle">BARCHA SEVIMLI O‘YINLAR BIR JOYDA</div>
+</header>
+<main>
+ <div class="welcome">Bosh menyu</div>
+ <div class="desc">O‘ynash uchun o‘yinni tanlang.</div>
+
+ <div class="grid">
+  <div class="game" onclick="openGame('xo')">
+   <div class="icon">❎</div>
+   <div class="name">X va O</div>
+   <div class="info">Mantiqiy o‘yin</div>
+  </div>
+  <div class="game" onclick="openGame('checkers')">
+   <div class="icon">🔴</div>
+   <div class="name">Shashka</div>
+   <div class="info">Strategik o‘yin</div>
+  </div>
+  <div class="game" onclick="openGame('chess')">
+   <div class="icon">♟️</div>
+   <div class="name">Shaxmat</div>
+   <div class="info">Aql va strategiya</div>
+  </div>
+  <div class="game" onclick="openGame('ships')">
+   <div class="icon">🚢</div>
+   <div class="name">Kema jangi</div>
+   <div class="info">Dengiz jangi</div>
+  </div>
+ </div>
+
+ <div class="online">
+  <h3>🌐 Do‘st bilan o‘yna</h3>
+  <p>Internet orqali do‘stlaring bilan o‘yin xonasiga ulan.</p>
+ </div>
+</main>
+<footer>2D GAME • VERSION 1.0</footer>
+
+<script>
+function openGame(game){
+ if(game==='xo'){
+  location.href='xo.html';
+ }else{
+  alert('Bu o‘yin keyingi bosqichda qo‘shiladi!');
+ }
+}
+</script>
+</body>
+</html>
+EOF
